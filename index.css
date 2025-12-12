@@ -1,0 +1,134 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+body{
+     height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+#userForm{
+   position: relative;
+  background: linear-gradient(135deg, rgba(79, 172, 254, 0.2), rgba(165, 105, 255, 0.2));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  padding: 2.8rem 3rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  transform: scale(0.9);
+  animation: popup 0.3s ease forwards; 
+    
+}
+h1{
+       margin: 10px 0;
+       justify-content: center;
+       width: 90%;
+}
+
+#userForm input {
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #030303;
+  transition: all 0.3s ease;
+}
+.userForm input:focus {
+  border-color: #41596e;
+  box-shadow: 0 0 8px rgba(79, 172, 254, 0.5);
+  outline: none;
+}
+.password-field {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.password-field input {
+  width: 100%;
+  padding: 60px;
+}
+
+#btns{
+    padding: 1px;
+    border-radius: 5px;
+    gap: 15px;
+
+}
+button{ 
+ margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#btns :hover{
+   background: rgba(255, 77, 77, 0.9);
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+
+
+  background: linear-gradient(135deg, #ff6e55, #4facfe);
+  color: #fff;
+  box-shadow: 0 5px 20px rgba(79, 172, 254, 0.3);
+}
+.form button[type="Reset"]:hover {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+}
+
+@keyframes popup {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 480px) {
+  .form {
+    width: 90%;
+    padding: 2rem;
+  }
+
+  .form button {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .close-icon {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>CRUD USER FORM DATA</title>
+   <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+  <h1>CRUD User Form</h1>
+
+  <form id="userForm">
+   <div> <input type="text" id="name" placeholder="Enter Name" required class=""></div>
+   <div> <input type="email" id="email" placeholder="Enter Email" required></div>
+   <div> <input type="password" id="password" placeholder="Enter Password" required></div>
+   <div> <input type="password" id="password" placeholder="Confirm Password" required></div>
+    
+    <div id="btns">    
+      <button type="submit">Create User</button>
+    <button type="reset">Reset</button>
+    </div>
+
+  </form>
+
+  <p id="msg"></p>
+
+<script>
+  document.getElementById("userForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const userData = {
+      name: document.getElementById("name").value,
+      email: document.getElementById("email").value
+    };
+
+    const res = await fetch("http://localhost:9000/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(userData)
+    });
+
+    const data = await res.json();
+    document.getElementById("msg").innerText = data.message;
+
+
+    document.getElementById("userForm").reset();
+  });
+</script>
+
+
+
+</body>
+</html>
